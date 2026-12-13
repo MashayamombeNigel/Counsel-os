@@ -1,32 +1,32 @@
-<section class="bg-[#0b1220] py-24 px-6 md:px-12">
-    <div class="max-w-[900px] mx-auto text-center">
-        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
-            See it work on a real document.
-        </h2>
-        <p class="font-body text-base md:text-lg text-white/60 mb-10 max-w-lg mx-auto">
-            No signup wall, no credit card. Log into the live demo and the matter workspace is already populated with an analyzed lease, a converted task, and a saved research answer.
-        </p>
-
-        <div class="mb-8">
-            <p class="font-body text-[10px] font-bold text-white/50 uppercase tracking-widest mb-3">Public Demo Credentials</p>
-            <div class="bg-white/5 border border-white/10 rounded-xl px-6 py-4 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-6 max-w-full">
-                <span class="flex items-center gap-2 text-[#c4b5fd] font-mono text-sm break-all">
-                    <span class="material-symbols-outlined text-[18px] flex-shrink-0">mail</span>
-                    demo@counselos.test
-                </span>
-                <span class="hidden sm:block w-px h-5 bg-white/20"></span>
-                <span class="flex items-center gap-2 text-[#c4b5fd] font-mono text-sm">
-                    <span class="material-symbols-outlined text-[18px] flex-shrink-0">lock</span>
-                    password
-                </span>
-            </div>
+<section class="bg-ox text-white">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28 grid lg:grid-cols-12 gap-x-12 gap-y-12 items-end">
+        <div class="lg:col-span-6">
+            <h2 class="text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-[-0.035em] leading-[1.02] text-balance">
+                The demo binder is already open.
+            </h2>
+            <p class="mt-6 text-lg text-white/80 leading-relaxed max-w-[46ch]">
+                No signup and no card. Sign in and the Riverside matter is waiting: the analyzed lease, the converted task, and a saved research answer.
+            </p>
         </div>
 
-        <div>
-            <a href="{{ route('login') }}"
-               class="inline-flex items-center gap-2 bg-[#ede9fe] text-[#4c1d95] px-8 py-4 rounded-lg font-display font-bold text-base hover:bg-white transition-all shadow-lg">
-                Try the Live Demo Now
-                <span class="material-symbols-outlined">arrow_forward</span>
+        <div class="lg:col-span-5 lg:col-start-8" x-data="copyField">
+            <p class="text-sm text-white/75 mb-3">Public demo credentials</p>
+            <dl class="border border-white/20 bg-black/10 divide-y divide-white/15 mb-5">
+                @foreach (['Email' => 'demo@counselos.test', 'Password' => 'password'] as $label => $value)
+                    <div class="flex items-center gap-4 pl-4 pr-1.5 py-1.5">
+                        <dt class="w-20 text-sm text-white/75">{{ $label }}</dt>
+                        <dd class="flex-1 min-w-0 truncate font-medium tabular-nums">{{ $value }}</dd>
+                        <button type="button" @click="copy('{{ $label }}', '{{ $value }}')"
+                                class="press h-9 px-3 text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 focus-visible:outline-white"
+                                :aria-label="copied === '{{ $label }}' ? '{{ $label }} copied' : 'Copy {{ strtolower($label) }}'">
+                            <span x-text="copied === '{{ $label }}' ? 'Copied' : 'Copy'">Copy</span>
+                        </button>
+                    </div>
+                @endforeach
+            </dl>
+            <a href="{{ route('login') }}" class="press flex sm:inline-flex items-center justify-center gap-2 h-12 px-6 bg-white text-ox-deep font-semibold hover:bg-paper">
+                Open the demo binder
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
         </div>
     </div>
