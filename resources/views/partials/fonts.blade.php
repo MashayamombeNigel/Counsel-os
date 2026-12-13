@@ -1,7 +1,7 @@
 {{--
-    Landing-page-only fonts. Libre Franklin carries the whole interface
-    voice; Source Serif 4 is reserved for the lease document itself.
-    The landing page does not load Inter or Material Symbols (icons are inline SVG).
+    Fonts for every surface (landing, auth, workspace). Libre Franklin carries
+    the whole interface voice; Source Serif 4 is reserved for document text.
+    No icon font: icons are inline SVG (<x-glyph>).
 --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -131,14 +131,4 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
-    window.Alpine.data('copyField', () => ({
-        copied: null,
-        timer: null,
-        copy(key, value) {
-            navigator.clipboard?.writeText(value);
-            this.copied = key;
-            clearTimeout(this.timer);
-            this.timer = setTimeout(() => (this.copied = null), 1600);
-        },
-    }));
 });

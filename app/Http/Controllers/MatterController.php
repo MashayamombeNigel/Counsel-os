@@ -6,6 +6,8 @@ use App\Models\Client;
 use App\Models\Matter;
 use App\Http\Requests\StoreMatterRequest;
 use App\Http\Requests\UpdateMatterRequest;
+use App\Services\AttentionService;
+use App\Services\DocumentReader;
 use App\Services\MatterService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -55,9 +57,26 @@ class MatterController extends Controller
             ->with('status', 'Matter created.');
     }
 
-    public function show(Matter $matter): View
+    public function show(Matter $matter, AttentionService $attention, DocumentReader $reader): View
     {
-        return view('matters.show', $this->matters->getWorkspaceData($matter));
+        $data = $this->matters->getWorkspaceData($matter);
+
+        // Finding counts per analyzed document, for the brief and documents list.
+        $data['findingCounts'] = $data['documents']
+            ->filter(fn ($d) => $d->documentInsight)
+            ->mapWithKeys(function ($d) use ($reader) {
+                $read = $reader->read($d, $d->documentInsight);
+
+                return [$d->id => [
+                    'high' => $read['risks']->where('severity', 'high')->count(),
+                    'risks' => $read['risks']->count(),
+                    'deadlines' => $read['deadlines']->count(),
+                    'obligations' => $read['obligations']->count(),
+                ]];
+            });
+        $data['attention'] = $attention->items($matter);
+
+        return view('matters.show', $data);
     }
 
     public function edit(Matter $matter): View

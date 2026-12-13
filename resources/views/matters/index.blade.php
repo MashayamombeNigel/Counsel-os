@@ -1,93 +1,72 @@
-<x-app-layout>
+@php $filtered = $currentStatus || $currentClientId || $currentSearch; @endphp
 
-    <header class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-            <h1 class="text-headline-xl text-primary">Matters</h1>
-            <p class="text-body-md text-on-surface-variant mt-1">
-                {{ $matters->total() }} {{ Str::plural('matter', $matters->total()) }}
-                @if ($currentStatus || $currentClientId || $currentSearch) matching your filters @endif
-            </p>
-        </div>
-        <a href="{{ route('matters.create') }}"
-           class="bg-primary text-white px-4 py-2 rounded-lg text-label-md flex items-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
-            <span class="material-symbols-outlined text-lg">add</span>
-            New Matter
-        </a>
-    </header>
+<x-app-layout title="Matters">
+    <div class="px-5 sm:px-8 lg:px-10 py-8 max-w-[1320px]">
+        <x-page-header title="Matters">
+            <x-slot:meta>
+                <span class="tabular-nums">{{ $matters->total() }} {{ Str::plural('matter', $matters->total()) }}{{ $filtered ? ' match your filters' : '' }}</span>
+            </x-slot:meta>
+            <x-slot:actions>
+                <a href="{{ route('matters.create') }}" class="btn btn-primary"><x-glyph name="plus" class="w-4 h-4" /> New matter</a>
+            </x-slot:actions>
+        </x-page-header>
 
-    {{-- Filters --}}
-    <form method="GET" action="{{ route('matters.index') }}"
-          class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-stack-md mb-stack-lg flex flex-col md:flex-row gap-4">
-
-        <div class="relative flex-grow">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-            <input type="text" name="search" value="{{ $currentSearch }}" aria-label="Search matters"
-                   placeholder="Search matter titles..."
-                   class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-secondary/20">
-        </div>
-
-        <select name="status" aria-label="Filter matters by status" class="bg-surface-container-low border-none rounded-lg px-3 py-2 text-body-sm focus:ring-2 focus:ring-secondary/20">
-            <option value="">All statuses</option>
-            @foreach (['open' => 'Open', 'in_review' => 'In Review', 'waiting_client' => 'Waiting Client', 'closed' => 'Closed'] as $value => $label)
-                <option value="{{ $value }}" @selected($currentStatus === $value)>{{ $label }}</option>
-            @endforeach
-        </select>
-
-        <select name="client" aria-label="Filter matters by client" class="bg-surface-container-low border-none rounded-lg px-3 py-2 text-body-sm focus:ring-2 focus:ring-secondary/20">
-            <option value="">All clients</option>
-            @foreach ($clients as $client)
-                <option value="{{ $client->id }}" @selected((string) $currentClientId === (string) $client->id)>{{ $client->name }}</option>
-            @endforeach
-        </select>
-
-        <button type="submit"
-                class="bg-surface-container-high text-on-surface px-4 py-2 rounded-lg text-label-md hover:bg-surface-variant transition-colors">
-            Filter
-        </button>
-
-        @if ($currentStatus || $currentClientId || $currentSearch)
-            <a href="{{ route('matters.index') }}"
-               class="text-body-sm text-on-surface-variant hover:text-primary self-center underline">
-                Clear
-            </a>
-        @endif
-    </form>
-
-    {{-- Results --}}
-    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
-        @if ($matters->isEmpty())
-            <div class="p-12 text-center">
-                <span class="material-symbols-outlined text-4xl text-outline-variant mb-2 block">gavel</span>
-                <p class="text-body-md text-on-surface-variant">
-                    @if ($currentStatus || $currentClientId || $currentSearch)
-                        No matters match your filters.
-                    @else
-                        No matters yet. Create your first matter to get started.
-                    @endif
-                </p>
+        <form method="GET" action="{{ route('matters.index') }}" class="mb-6 flex flex-col gap-3 md:flex-row md:items-center" x-ref="filters">
+            <div class="relative flex-1">
+                <x-glyph name="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+                <label for="matter-search" class="sr-only">Search matter titles</label>
+                <input id="matter-search" type="search" name="search" value="{{ $currentSearch }}" placeholder="Search matter titles" class="field h-10 pl-9">
             </div>
-        @else
-            <div class="divide-y divide-surface-variant">
-                @foreach ($matters as $matter)
-                    <a href="{{ route('matters.show', $matter) }}"
-                       class="p-stack-md flex items-center justify-between gap-4 hover:bg-surface-bright transition-colors">
-                        <div class="min-w-0">
-                            <div class="text-label-md text-primary truncate">{{ $matter->title }}</div>
-                            <div class="text-body-sm text-on-surface-variant mt-0.5">
-                                {{ $matter->client->name }}
-                                @if ($matter->practice_area)
-                                    · {{ $matter->practice_area }}
-                                @endif
-                            </div>
-                        </div>
-                        <x-matter-status-badge :status="$matter->status" class="flex-shrink-0" />
-                    </a>
+            <label for="status-filter" class="sr-only">Status</label>
+            <select id="status-filter" name="status" class="field h-10 md:w-48" onchange="this.form.requestSubmit()">
+                <option value="">All statuses</option>
+                @foreach (['open' => 'Open', 'in_review' => 'In review', 'waiting_client' => 'Waiting client', 'closed' => 'Closed'] as $value => $label)
+                    <option value="{{ $value }}" @selected($currentStatus === $value)>{{ $label }}</option>
                 @endforeach
-            </div>
-        @endif
-    </div>
+            </select>
+            <label for="client-filter" class="sr-only">Client</label>
+            <select id="client-filter" name="client" class="field h-10 md:w-56" onchange="this.form.requestSubmit()">
+                <option value="">All clients</option>
+                @foreach ($clients as $client)
+                    <option value="{{ $client->id }}" @selected((string) $currentClientId === (string) $client->id)>{{ $client->name }}</option>
+                @endforeach
+            </select>
+            <button class="btn btn-secondary h-10 md:hidden">Apply</button>
+            @if ($filtered)
+                <a href="{{ route('matters.index') }}" class="btn btn-quiet h-10">Clear</a>
+            @endif
+        </form>
 
-    <div class="mt-stack-md">
-        {{ $matters->links() }}
+        @if ($matters->isEmpty())
+            <x-empty-state :title="$filtered ? 'No matters match' : 'No matters yet'" icon="folder">
+                @if ($filtered)
+                    Try another status or client, or <a href="{{ route('matters.index') }}" class="link">clear the filters</a>.
+                @else
+                    A matter holds a client's documents, findings, tasks and research. <a href="{{ route('matters.create') }}" class="link">Open your first one</a>.
+                @endif
+            </x-empty-state>
+        @else
+            <div class="border-t border-ink">
+                <div class="hidden md:grid grid-cols-[minmax(0,1fr)_8.5rem_11rem_6rem_7rem] gap-4 py-2.5 border-b border-rule text-[13px] font-semibold text-muted">
+                    <span>Matter</span><span>Status</span><span>Practice area</span><span class="text-right">Open tasks</span><span class="text-right">Opened</span>
+                </div>
+                <ul>
+                    @foreach ($matters as $matter)
+                        @php $opened = $matter->opened_at ? \Illuminate\Support\Carbon::createFromTimestamp($matter->opened_at) : $matter->created_at; @endphp
+                        <li class="group relative grid gap-x-4 gap-y-1 py-3.5 border-b border-rule md:grid-cols-[minmax(0,1fr)_8.5rem_11rem_6rem_7rem] md:items-center hover:bg-white/70 transition-colors duration-150">
+                            <div class="min-w-0">
+                                <a href="{{ route('matters.show', $matter) }}" class="block truncate text-[15px] font-semibold group-hover:text-ox after:absolute after:inset-0">{{ $matter->title }}</a>
+                                <p class="mt-0.5 truncate text-sm text-muted">{{ $matter->client->name }}</p>
+                            </div>
+                            <x-matter-status-badge :status="$matter->status" />
+                            <span class="hidden md:block truncate text-sm text-muted">{{ $matter->practice_area ?? '—' }}</span>
+                            <span class="hidden md:block text-sm text-right tabular-nums">{{ $matter->open_tasks_count }}</span>
+                            <span class="hidden md:block text-sm text-right text-muted tabular-nums">{{ $opened->format('M j, Y') }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="mt-6">{{ $matters->links() }}</div>
+        @endif
     </div>
 </x-app-layout>

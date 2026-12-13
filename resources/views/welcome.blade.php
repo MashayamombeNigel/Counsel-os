@@ -14,7 +14,7 @@
         } catch (e) {}
     </script>
 
-    @include('partials.landing.landing-fonts')
+    @include('partials.fonts')
 
     @vite(['resources/css/app.css', 'resources/js/landing.js', 'resources/js/app.js'])
 

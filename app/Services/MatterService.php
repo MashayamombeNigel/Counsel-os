@@ -16,6 +16,10 @@ class MatterService
     {
         return Matter::query()
             ->with('client')
+            ->withCount([
+                'documents',
+                'tasks as open_tasks_count' => fn ($q) => $q->where('status', '!=', 'done'),
+            ])
             ->when($status, fn ($q) => $q->where('status', $status))
             ->when($clientId, fn ($q) => $q->where('client_id', $clientId))
             ->when($term, fn ($q) => $q->where('title', 'ilike', "%{$term}%"))
