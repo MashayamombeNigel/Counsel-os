@@ -1,16 +1,16 @@
 @props(['status'])
 
 @php
-    $colors = [
-        'uploaded' => 'bg-gray-100 text-gray-600',
-        'extracting' => 'bg-blue-100 text-blue-800',
-        'analysis_pending' => 'bg-yellow-100 text-yellow-800',
-        'analyzed' => 'bg-green-100 text-green-800',
-        'failed' => 'bg-red-100 text-red-800',
+    $states = [
+        'uploaded' => ['Uploaded', 'bg-muted/40'],
+        'extracting' => ['Extracting text', 'bg-tab-deadline animate-pulse motion-reduce:animate-none'],
+        'analysis_pending' => ['Ready for analysis', 'bg-tab-risk'],
+        'analyzed' => ['Analyzed', 'bg-tab-task'],
+        'failed' => ['Failed', 'bg-redline'],
     ];
-    $label = str($status)->replace('_', ' ')->title();
+    [$label, $tone] = $states[$status] ?? [str($status)->replace('_', ' ')->ucfirst(), 'bg-muted/40'];
 @endphp
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ' . ($colors[$status] ?? 'bg-gray-100 text-gray-600')]) }}>
-    {{ $label }}
+<span {{ $attributes->merge(['class' => 'inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap ' . ($status === 'failed' ? 'text-redline' : 'text-ink')]) }}>
+    <span class="w-2 h-2 {{ $tone }}" aria-hidden="true"></span>{{ $label }}
 </span>

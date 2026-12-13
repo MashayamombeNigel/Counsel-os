@@ -22,7 +22,14 @@ class TaskController extends Controller
      */
     public function store(StoreTaskRequest $request, Matter $matter): RedirectResponse
     {
-        $this->tasks->create($matter, $request->validated(), $request->user()->id);
+        $task = $this->tasks->create($matter, $request->validated(), $request->user()->id);
+
+        // Created from the document reader's margin: stay on the page.
+        if ($request->input('return') === 'document' && $task->source_document_id) {
+            return redirect()
+                ->route('documents.show', $task->source_document_id)
+                ->with('status', "Task created: {$task->title}.");
+        }
 
         return redirect()
             ->route('matters.show', ['matter' => $matter, 'tab' => 'tasks'])
@@ -32,6 +39,10 @@ class TaskController extends Controller
     public function update(UpdateTaskRequest $request, Task $task): RedirectResponse
     {
         $this->tasks->update($task, $request->validated());
+
+        if ($request->input('return') === 'back') {
+            return back()->with('status', $task->status === 'done' ? "Done: {$task->title}." : "Reopened: {$task->title}.");
+        }
 
         return redirect()
             ->route('matters.show', ['matter' => $task->matter, 'tab' => 'tasks'])

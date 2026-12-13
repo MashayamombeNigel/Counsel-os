@@ -1,93 +1,78 @@
-<x-app-layout>
+@php
+    $total = $term ? $results['clients']->count() + $results['matters']->count() + $results['documents']->count() : 0;
+@endphp
 
-    <header class="mb-stack-lg">
-        <h1 class="text-headline-xl text-primary">Search</h1>
-        <form method="GET" action="{{ route('search') }}" class="mt-3 relative max-w-xl">
-            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-            <input type="text" name="q" value="{{ $term }}" autofocus
-                   placeholder="Search matters, clients, document text..."
-                   aria-label="Search matters, clients, document text"
-                   class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-3 text-body-md focus:ring-2 focus:ring-secondary/20">
+<x-app-layout title="Search">
+    <div class="px-5 sm:px-8 lg:px-10 py-8 max-w-[1320px]">
+        <x-page-header title="Search" />
+
+        <form method="GET" action="{{ route('search') }}" role="search" class="relative max-w-2xl mb-10">
+            <x-glyph name="search" class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+            <label for="search-q" class="sr-only">Search matters, clients and document text</label>
+            <input id="search-q" type="search" name="q" value="{{ $term }}" autofocus placeholder="Search matters, clients and document text"
+                   class="field h-12 pl-11 text-base">
         </form>
-    </header>
 
-    @if (! $term)
-        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-12 text-center">
-            <span class="material-symbols-outlined text-4xl text-outline-variant mb-2 block">search</span>
-            <p class="text-body-md text-on-surface-variant">Search across clients, matters, and the full text of your uploaded documents.</p>
-        </div>
-    @else
-        @php
-            $totalResults = $results['clients']->count() + $results['matters']->count() + $results['documents']->count();
-        @endphp
+        @if (! $term)
+            <x-empty-state title="Search everything in your workspace" icon="search">
+                Matter titles, client names, and the full text of every extracted document.
+            </x-empty-state>
+        @elseif ($total === 0)
+            <x-empty-state title="No matches for “{{ $term }}”" icon="search">Try a client name, a clause word such as “termination”, or part of a matter title.</x-empty-state>
+        @else
+            <p class="text-sm text-muted mb-8 tabular-nums">{{ $total }} {{ Str::plural('result', $total) }} for “{{ $term }}”</p>
 
-        <p class="text-body-sm text-on-surface-variant mb-stack-lg">
-            {{ $totalResults }} {{ Str::plural('result', $totalResults) }} for &ldquo;{{ $term }}&rdquo;
-        </p>
+            <div class="max-w-[900px] space-y-12">
+                @if ($results['documents']->isNotEmpty())
+                    <section>
+                        <div class="section-head"><h2 class="section-title">Documents</h2><span class="text-sm text-muted tabular-nums">{{ $results['documents']->count() }}</span></div>
+                        <ul>
+                            @foreach ($results['documents'] as $document)
+                                <li class="group relative py-3.5 border-b border-rule last:border-b-0">
+                                    <a href="{{ route('documents.show', $document) }}" class="flex items-center gap-2 text-[15px] font-semibold group-hover:text-ox after:absolute after:inset-0">
+                                        <x-glyph name="doc" class="w-4 h-4 text-muted" /> <span class="truncate">{{ $document->original_name }}</span>
+                                    </a>
+                                    <p class="mt-0.5 text-sm text-muted truncate">{{ $document->matter->title }}</p>
+                                    @if ($document->safe_snippet)
+                                        <p class="mt-2 font-lease text-[15px] leading-relaxed text-ink/85 [&_mark]:bg-[#fbe7ea] [&_mark]:text-ink [&_mark]:px-0.5">{!! $document->safe_snippet !!}</p>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
 
-        @if ($totalResults === 0)
-            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-12 text-center">
-                <p class="text-body-md text-on-surface-variant">No matches found. Try a different term.</p>
+                @if ($results['matters']->isNotEmpty())
+                    <section>
+                        <div class="section-head"><h2 class="section-title">Matters</h2><span class="text-sm text-muted tabular-nums">{{ $results['matters']->count() }}</span></div>
+                        <ul>
+                            @foreach ($results['matters'] as $matter)
+                                <li class="group relative flex items-center justify-between gap-4 py-3.5 border-b border-rule last:border-b-0">
+                                    <div class="min-w-0">
+                                        <a href="{{ route('matters.show', $matter) }}" class="block truncate text-[15px] font-semibold group-hover:text-ox after:absolute after:inset-0">{{ $matter->title }}</a>
+                                        <p class="mt-0.5 text-sm text-muted">{{ $matter->client->name }}</p>
+                                    </div>
+                                    <x-matter-status-badge :status="$matter->status" />
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
+
+                @if ($results['clients']->isNotEmpty())
+                    <section>
+                        <div class="section-head"><h2 class="section-title">Clients</h2><span class="text-sm text-muted tabular-nums">{{ $results['clients']->count() }}</span></div>
+                        <ul>
+                            @foreach ($results['clients'] as $client)
+                                <li class="group relative py-3.5 border-b border-rule last:border-b-0">
+                                    <a href="{{ route('clients.show', $client) }}" class="block text-[15px] font-semibold group-hover:text-ox after:absolute after:inset-0">{{ $client->name }}</a>
+                                    @if ($client->organization)<p class="mt-0.5 text-sm text-muted">{{ $client->organization }}</p>@endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
             </div>
         @endif
-
-        {{-- Documents — full-text matches with highlighted snippets --}}
-        @if ($results['documents']->isNotEmpty())
-            <section class="mb-stack-lg">
-                <h2 class="text-label-md text-on-surface-variant uppercase tracking-wide mb-2">Documents</h2>
-                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm divide-y divide-surface-variant overflow-hidden">
-                    @foreach ($results['documents'] as $document)
-                        <a href="{{ route('documents.show', $document) }}" class="block p-stack-md hover:bg-surface-bright transition-colors">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="material-symbols-outlined text-secondary text-lg">description</span>
-                                <span class="text-label-md text-primary">{{ $document->original_name }}</span>
-                                <span class="text-body-sm text-on-surface-variant">· {{ $document->matter->title }}</span>
-                            </div>
-                            @if ($document->safe_snippet)
-                                <p class="text-body-sm text-on-surface-variant leading-relaxed [&_mark]:bg-amber-200 [&_mark]:text-on-surface [&_mark]:rounded [&_mark]:px-0.5">
-                                    {!! $document->safe_snippet !!}
-                                </p>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
-            </section>
-        @endif
-
-        {{-- Matters --}}
-        @if ($results['matters']->isNotEmpty())
-            <section class="mb-stack-lg">
-                <h2 class="text-label-md text-on-surface-variant uppercase tracking-wide mb-2">Matters</h2>
-                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm divide-y divide-surface-variant overflow-hidden">
-                    @foreach ($results['matters'] as $matter)
-                        <a href="{{ route('matters.show', $matter) }}" class="flex items-center justify-between p-stack-md hover:bg-surface-bright transition-colors">
-                            <div>
-                                <span class="text-label-md text-primary">{{ $matter->title }}</span>
-                                <span class="text-body-sm text-on-surface-variant block">{{ $matter->client->name }}</span>
-                            </div>
-                            <x-matter-status-badge :status="$matter->status" />
-                        </a>
-                    @endforeach
-                </div>
-            </section>
-        @endif
-
-        {{-- Clients --}}
-        @if ($results['clients']->isNotEmpty())
-            <section class="mb-stack-lg">
-                <h2 class="text-label-md text-on-surface-variant uppercase tracking-wide mb-2">Clients</h2>
-                <div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm divide-y divide-surface-variant overflow-hidden">
-                    @foreach ($results['clients'] as $client)
-                        <a href="{{ route('clients.show', $client) }}" class="block p-stack-md hover:bg-surface-bright transition-colors">
-                            <span class="text-label-md text-primary">{{ $client->name }}</span>
-                            @if ($client->organization)
-                                <span class="text-body-sm text-on-surface-variant block">{{ $client->organization }}</span>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
-            </section>
-        @endif
-    @endif
-
+    </div>
 </x-app-layout>

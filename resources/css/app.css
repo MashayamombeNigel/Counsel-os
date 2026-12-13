@@ -1,3 +1,77 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Workspace (signed-in app + auth) layer of the matter-binder world.
+ * The landing page keeps its own inline styles in welcome.blade.php.
+ */
+@layer base {
+    :root {
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    [x-cloak] { display: none !important; }
+
+    .workspace ::selection { background: #6e2620; color: #fff; }
+    .workspace { scrollbar-color: #c9c2b6 transparent; }
+    .workspace :focus-visible { outline: 2px solid #6e2620; outline-offset: 2px; }
+    .workspace .on-ox :focus-visible,
+    .workspace .on-ox:focus-visible { outline-color: #fff; }
+    .workspace input, .workspace textarea { caret-color: #6e2620; }
+    .workspace a { text-underline-offset: 3px; }
+}
+
+@layer components {
+    /* Buttons: square corners, one height, one press. */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 h-10 px-4 text-sm font-semibold whitespace-nowrap select-none
+               border border-transparent disabled:cursor-not-allowed disabled:opacity-60;
+        transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn-sm { @apply h-8 px-3 text-[13px]; }
+    .btn-primary { @apply bg-ox text-white hover:bg-ox-deep; }
+    .btn-secondary { @apply bg-white text-ink border-rule hover:border-ink/40; }
+    .btn-quiet { @apply text-muted hover:text-ink hover:bg-ink/[0.04]; }
+    .btn-danger { @apply bg-[#a4161a] text-white hover:bg-[#861114]; }
+    .btn-inverse { @apply bg-white text-ox hover:bg-ox-soft; }
+
+    /* Form controls */
+    .field {
+        @apply block w-full rounded-none border-rule bg-white text-[15px] text-ink placeholder:text-muted/70 shadow-none
+               focus:border-ox focus:ring-1 focus:ring-ox;
+    }
+    .field[aria-invalid="true"] { @apply border-[#a4161a] focus:border-[#a4161a] focus:ring-[#a4161a]; }
+    .field-label { @apply block text-sm font-semibold text-ink mb-1.5; }
+    .field-hint { @apply mt-1.5 text-[13px] text-muted; }
+    .field-error { @apply mt-1.5 text-[13px] font-medium text-[#a4161a]; }
+
+    /* Section heading: an ink top rule, like an index divider. */
+    .section-head { @apply flex items-baseline justify-between gap-4 border-t border-ink pt-3 mb-4; }
+    .section-title { @apply text-base font-semibold tracking-[-0.01em]; }
+
+    /* A text link in the body of the app */
+    .link { @apply text-ox underline decoration-ox/30 underline-offset-[3px] hover:decoration-ox; }
+
+    /* Document reader: a clause the margin is pointing at. */
+    .doc-clause {
+        background-image: linear-gradient(#fbe7ea, #fbe7ea);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        transition: background-size 420ms var(--ease-out);
+    }
+    .doc-clause.is-active { background-size: 100% 100%; }
+    .doc-clause .clause-num { transition: color 200ms ease; }
+    .doc-clause.is-active .clause-num { color: #c8102e; }
+
+    /* Drawer */
+    .drawer { transition: transform 280ms var(--ease-drawer); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn, .doc-clause, .drawer { transition: none !important; }
+    .btn:active:not(:disabled) { transform: none; }
+}

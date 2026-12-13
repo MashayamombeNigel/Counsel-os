@@ -12,6 +12,7 @@ class ClientService
     {
         return Client::query()
             ->whereNull('archived_at')
+            ->withCount(['matters as active_matters_count' => fn ($q) => $q->where('status', '!=', 'closed')])
             ->when($term, function ($query, $term) {
                 $query->where(function ($q) use ($term) {
                     $q->where('name', 'ilike', "%{$term}%")

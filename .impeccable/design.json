@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "title": "Design System: CounselOS",
+  "scope": "Public landing surface only (welcome.blade.php, partials/landing, resources/js/landing.js). The authenticated app and Filament admin still use the legacy indigo/Inter system and have not adopted this one.",
+  "extensions": {
+    "colorMeta": {
+      "oxblood": { "role": "primary", "displayName": "Pressboard Oxblood", "canonical": "#6e2620", "tonalRamp": ["#2a0d0a", "#431612", "#561c17", "#6e2620", "#93413a", "#b8736c", "#dcb1ac", "#f3e7e4"] },
+      "oxblood-deep": { "role": "primary", "displayName": "Binding Oxblood", "canonical": "#561c17", "tonalRamp": ["#1f0907", "#36110e", "#561c17", "#6e2620", "#93413a", "#b8736c", "#dcb1ac", "#f3e7e4"] },
+      "oxblood-soft": { "role": "primary", "displayName": "Oxblood Wash", "canonical": "#f3e7e4", "tonalRamp": ["#2a0d0a", "#561c17", "#6e2620", "#93413a", "#b8736c", "#dcb1ac", "#ead2ce", "#f3e7e4"] },
+      "tab-risk": { "role": "secondary", "displayName": "Risk Amber", "canonical": "#e8a317", "tonalRamp": ["#3a2804", "#5e4108", "#8a600c", "#b98012", "#e8a317", "#f0c158", "#f6db9b", "#fcf1d9"] },
+      "tab-deadline": { "role": "secondary", "displayName": "Deadline Blue", "canonical": "#2b5fb8", "tonalRamp": ["#0b1830", "#132a52", "#1d4180", "#2b5fb8", "#5682cc", "#86a7dc", "#b9cdec", "#e6eef9"] },
+      "tab-task": { "role": "secondary", "displayName": "Task Green", "canonical": "#277a4d", "tonalRamp": ["#0a2116", "#123a26", "#1c5838", "#277a4d", "#4f9a70", "#80b998", "#b6d8c4", "#e5f2ea"] },
+      "tab-research": { "role": "secondary", "displayName": "Research Orange", "canonical": "#e07a45", "tonalRamp": ["#3a1a09", "#5e2c11", "#8c431c", "#b85d2e", "#e07a45", "#ea9e76", "#f3c6ad", "#fbebe2"] },
+      "redline": { "role": "tertiary", "displayName": "Redline", "canonical": "#c8102e", "tonalRamp": ["#33040c", "#560715", "#850b20", "#c8102e", "#d9485f", "#e67f8f", "#f1b6bf", "#fbe7ea"] },
+      "index-white": { "role": "neutral", "displayName": "Index White", "canonical": "#ffffff", "tonalRamp": ["#16140f", "#3a3731", "#5c574e", "#8c867b", "#b9b3a8", "#e2ddd3", "#f4f2ec", "#ffffff"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#fbfaf6", "tonalRamp": ["#16140f", "#3a3731", "#5c574e", "#8c867b", "#b9b3a8", "#e2ddd3", "#ebe7e0", "#fbfaf6"] },
+      "desk": { "role": "neutral", "displayName": "Desk", "canonical": "#ebe7e0", "tonalRamp": ["#16140f", "#3a3731", "#5c574e", "#8c867b", "#b9b3a8", "#d6d0c5", "#ebe7e0", "#fbfaf6"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#16140f", "tonalRamp": ["#16140f", "#2a2720", "#3a3731", "#5c574e", "#8c867b", "#b9b3a8", "#e2ddd3", "#fbfaf6"] },
+      "muted": { "role": "neutral", "displayName": "Muted Graphite", "canonical": "#5c574e", "tonalRamp": ["#16140f", "#3a3731", "#5c574e", "#77726a", "#8c867b", "#b9b3a8", "#e2ddd3", "#fbfaf6"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#e2ddd3", "tonalRamp": ["#16140f", "#3a3731", "#5c574e", "#8c867b", "#b9b3a8", "#e2ddd3", "#ebe7e0", "#fbfaf6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 and closing CTA headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s." },
+      "title": { "displayName": "Title", "purpose": "Workflow step and index-row headings." },
+      "body": { "displayName": "Body", "purpose": "Section intros in muted, capped at 38-52ch." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Findings margin, logs, nav links." },
+      "label": { "displayName": "Label", "purpose": "Metadata, severity, clause references, tabs." },
+      "document": { "displayName": "Document", "purpose": "Legal document text only (Source Serif 4)." },
+      "numeral-monument": { "displayName": "Monumental Numeral", "purpose": "The single focal deadline date, in Deadline Blue." }
+    },
+    "shadows": [
+      { "name": "page-lift", "value": "0 18px 40px -12px rgba(22,20,15,0.25)", "purpose": "Only the open binder page, lifting it off the desk." },
+      { "name": "hairline-ring", "value": "0 0 0 1px #e2ddd3", "purpose": "Selected finding card and task card edge without layout shift." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Default for entrances, sweeps, presses." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Declared for on-screen movement between states." },
+      { "name": "press", "value": "scale(0.97) 160ms ease-out", "purpose": "Pressable feedback on buttons and tabs." },
+      { "name": "log-print", "value": "320ms ease-out, 140ms stagger", "purpose": "Processing log prints line by line." },
+      { "name": "page-in", "value": "700ms ease-out, translateX(-24px) to 0", "purpose": "Binder page slides from under the cover once." },
+      { "name": "clause-sweep", "value": "background-size 450ms ease-out", "purpose": "Redline highlight sweeps across the active clause." },
+      { "name": "leader-draw", "value": "stroke-dashoffset 420ms ease-out; end dot delayed 380ms", "purpose": "Leader line draws from clause to finding." },
+      { "name": "panel-swap", "value": "200ms opacity + 2px blur + 4px rise", "purpose": "Tab panel crossfade." },
+      { "name": "reduced-motion", "value": "animations off; swaps fall back to 150ms opacity", "purpose": "Required fallback for every animation." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The only button inside oxblood bands: white, square, oxblood-deep label.",
+      "html": "<div class=\"ds-ox-band\"><a class=\"ds-btn-primary\" href=\"#\">Open the demo binder <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a></div>",
+      "css": ".ds-ox-band { background: #6e2620; padding: 32px; } .ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; background: #ffffff; color: #561c17; font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 0; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease; } .ds-btn-primary:hover { background: #fbfaf6; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light grounds.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">View the source on GitHub <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M5 11L11 5M6 5h5v5\"/></svg></a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: transparent; color: #16140f; border: 1px solid rgba(22,20,15,0.25); border-radius: 0; font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; font-weight: 500; text-decoration: none; transition: border-color 150ms ease, transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-outline:hover { border-color: #16140f; } .ds-btn-outline:active { transform: scale(0.97); } .ds-btn-outline:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky oxblood-deep bar with wordmark, links and the white primary button.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-mark\">CounselOS</span><span class=\"ds-nav-links\"><a href=\"#\">How it works</a><a href=\"#\">What it finds</a><a href=\"#\">How it's built</a></span><a class=\"ds-nav-cta\" href=\"#\">Open the demo</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 32px; background: #561c17; color: #ffffff; font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; } .ds-nav-mark { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; } .ds-nav-links { display: flex; gap: 32px; font-size: 14px; } .ds-nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color 150ms ease; } .ds-nav-links a:hover { color: #ffffff; } .ds-nav-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; background: #ffffff; color: #561c17; font-size: 14px; font-weight: 600; text-decoration: none; } .ds-nav-cta:hover { background: #fbfaf6; } .ds-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
+    },
+    {
+      "name": "Exhibit Tabs",
+      "kind": "custom",
+      "refersTo": "exhibit-tab-risk",
+      "description": "Signature: four colour-coded tabs on the page fore-edge; inactive tabs retract and dim.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab ds-tab-risk is-active\" role=\"tab\" aria-selected=\"true\">Risks</button><button class=\"ds-tab ds-tab-deadline\" role=\"tab\" aria-selected=\"false\">Deadlines</button><button class=\"ds-tab ds-tab-task\" role=\"tab\" aria-selected=\"false\">Tasks</button><button class=\"ds-tab ds-tab-research\" role=\"tab\" aria-selected=\"false\">Research</button></div>",
+      "css": ".ds-tabs { display: flex; flex-direction: column; gap: 6px; } .ds-tab { width: 44px; padding: 20px 8px; border: 0; border-radius: 0; writing-mode: vertical-rl; font-family: 'Libre Franklin', ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; transform: translateX(-6px); filter: brightness(0.92) saturate(0.85); transition: transform 200ms cubic-bezier(0.23,1,0.32,1), filter 200ms ease; } .ds-tab.is-active, .ds-tab:hover { transform: none; filter: none; } .ds-tab:active { transform: scale(0.97); } .ds-tab:focus-visible { outline: 2px solid #16140f; outline-offset: 3px; } .ds-tab-risk { background: #e8a317; color: #16140f; } .ds-tab-deadline { background: #2b5fb8; color: #ffffff; } .ds-tab-task { background: #277a4d; color: #ffffff; } .ds-tab-research { background: #e07a45; color: #16140f; }"
+    },
+    {
+      "name": "Redlined Clause",
+      "kind": "custom",
+      "refersTo": "binder-page",
+      "description": "Signature: lease text in Source Serif 4; the active clause gets a swept 9% redline highlight and a red section marker.",
+      "html": "<div class=\"ds-page\"><p class=\"ds-clause\"><span class=\"ds-mark\">§9</span><b>Insurance.</b> Tenant shall maintain commercial general liability insurance.</p><p class=\"ds-clause is-active\"><span class=\"ds-mark\">§12</span><b>Termination.</b> Either party may terminate with 60 days written notice.</p></div>",
+      "css": ".ds-page { background: #ffffff; border: 1px solid #e2ddd3; box-shadow: 0 18px 40px -12px rgba(22,20,15,0.25); padding: 20px 32px; font-family: 'Source Serif 4', Georgia, serif; font-size: 14.5px; line-height: 1.5; color: rgba(22,20,15,0.9); } .ds-clause { margin: 0 -8px 6px; padding: 4px 8px; background-image: linear-gradient(rgba(200,16,46,0.09), rgba(200,16,46,0.09)); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 450ms cubic-bezier(0.23,1,0.32,1); } .ds-clause:hover, .ds-clause.is-active { background-size: 100% 100%; } .ds-mark { font-family: 'Libre Franklin', ui-sans-serif, sans-serif; font-size: 12px; font-weight: 600; margin-right: 4px; color: #5c574e; font-variant-numeric: tabular-nums; } .ds-clause.is-active .ds-mark { color: #c8102e; }"
+    },
+    {
+      "name": "Finding Card",
+      "kind": "card",
+      "refersTo": "binder-page",
+      "description": "Selectable finding in the margin: square, white with hairline ring when selected; severity as a small square.",
+      "html": "<button class=\"ds-finding is-selected\"><span class=\"ds-finding-head\"><span class=\"ds-finding-title\">Termination notice ambiguity</span><span class=\"ds-sev\"><i></i>High</span></span><span class=\"ds-finding-ref\">§12 Termination</span></button>",
+      "css": ".ds-finding { display: block; width: 280px; text-align: left; padding: 12px; border: 0; border-radius: 0; background: transparent; font-family: 'Libre Franklin', ui-sans-serif, sans-serif; font-size: 14px; color: #16140f; cursor: pointer; transition: background-color 150ms ease; } .ds-finding:hover { background: #ffffff; } .ds-finding.is-selected { background: #ffffff; box-shadow: 0 1px 0 #e2ddd3, 0 0 0 1px #e2ddd3; } .ds-finding:focus-visible { outline: 2px solid #16140f; outline-offset: 3px; } .ds-finding-head { display: flex; justify-content: space-between; gap: 12px; } .ds-finding-title { font-weight: 600; line-height: 1.375; } .ds-sev { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #c8102e; } .ds-sev i { width: 6px; height: 6px; background: #c8102e; } .ds-finding-ref { display: block; margin-top: 4px; font-size: 12px; color: #5c574e; }"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "description": "Ruled list row; a tab-colour bar on the top edge marks a finding category.",
+      "html": "<ul class=\"ds-index\"><li><span class=\"ds-bar\" style=\"background:#2b5fb8\"></span><h3>Deadlines</h3><p>Fixed dates and recurring windows, ready to become tasks.</p></li><li><h3>Activity timeline</h3><p>Every upload, status change, and AI action on the matter, in order.</p></li></ul>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid #16140f; font-family: 'Libre Franklin', ui-sans-serif, sans-serif; } .ds-index li { position: relative; display: grid; grid-template-columns: minmax(0,16rem) 1fr; gap: 4px 24px; padding: 24px 0; border-bottom: 1px solid #e2ddd3; } .ds-bar { position: absolute; top: -1px; left: 0; width: 40px; height: 6px; } .ds-index h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: #16140f; } .ds-index p { margin: 0; color: #5c574e; line-height: 1.625; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Matter Binder",
+    "overview": "The surface is a working legal binder laid open on a desk: an oxblood pressboard cover, a white index-stock page carrying a real lease, and four coloured exhibit tabs protruding from the page's fore-edge. Nothing here is decoration about law; every visual device is a filing device. Clause references (§12, Doc 1), dated log lines and hairline rules are the only ornament, and they all carry information.\n\nColor is committed rather than accented. Oxblood fields take large, whole bands of the page (the hero cover, the closing call to action, the nav and footer) and alternate with warm paper and white index stock. The four tab colours are a closed categorical set that means one thing each (risks, deadlines, tasks, research) wherever they appear. Red is reserved for redline: the marking of a clause and the leader that ties it to its finding.\n\nType is one interface family, Libre Franklin, doing all hierarchy by scale and weight, with tight negative tracking at display sizes. Only the document itself sets in Source Serif 4. Form is square-cornered and flat, with one soft ambient shadow lifting the binder page off the desk. Motion is short and purposeful: a log that prints itself, a page that slides from under the cover, a highlight that sweeps across the active clause, a leader line that draws to the finding.",
+    "keyCharacteristics": [
+      "Oxblood pressboard bands alternating with paper and white index stock",
+      "Four-colour exhibit-tab code, used only for the four finding categories",
+      "Redline red marks source clauses and nothing else",
+      "Libre Franklin for every interface word; Source Serif 4 only for legal document text",
+      "Square corners everywhere; hairline `rule` borders and 1–2px ink top rules structure content",
+      "References and dates (tabular numerals) as the only ornament",
+      "Motion short (160–700ms), ease-out, fully reduced under `prefers-reduced-motion`"
+    ],
+    "rules": [
+      { "name": "The Tab Code Rule", "body": "The four tab colours mean risks, deadlines, tasks and research, in that fixed pairing, and are used for nothing else: no tab colour as a generic accent, button, or illustration fill.", "section": "colors" },
+      { "name": "The Red Pen Rule", "body": "Redline marks a source clause, its link to a finding, or a High rating. It is never a brand colour, a button, or an error-state stand-in for oxblood.", "section": "colors" },
+      { "name": "The Pressboard Rule", "body": "Oxblood appears as whole bands (a column, a full-width section, the nav), not as small accents scattered on paper. Inside an oxblood band the only button is white.", "section": "colors" },
+      { "name": "The Source Face Rule", "body": "Source Serif 4 sets legal document text and nothing else. Headlines, UI and marketing copy are always Libre Franklin.", "section": "typography" },
+      { "name": "The Docket Numerals Rule", "body": "Dates, clause numbers, amounts and step numbers use tabular figures (`tabular-nums`) so they align like a docket.", "section": "typography" },
+      { "name": "The One Sheet Rule", "body": "Only the binder page casts a shadow. Everything else is flat and separated by rules or tone.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** fill whole regions with `oxblood` / `oxblood-deep` and put a single white primary button inside them.",
+      "**Do** keep the four tab colours locked to risks, deadlines, tasks and research.",
+      "**Do** show real product content (the seeded Riverside matter) and cite its clause references and dates as the only ornament.",
+      "**Do** set every interface word in Libre Franklin and reserve Source Serif 4 for document text.",
+      "**Do** use tabular numerals for dates, amounts and clause numbers.",
+      "**Do** keep corners at 0px and draw structure with `rule` hairlines and ink top rules.",
+      "**Do** keep motion between 160ms and 700ms on `cubic-bezier(0.23, 1, 0.32, 1)`, and provide the reduced-motion fallback for every animation.",
+      "**Do** keep the AI not-legal-advice disclaimer visible on any surface that shows findings."
+    ],
+    "donts": [
+      "**Don't** round corners or introduce pill shapes.",
+      "**Don't** use `redline` as a brand or button colour; it marks clauses, links and High ratings only.",
+      "**Don't** shadow anything but the binder page.",
+      "**Don't** pull in the legacy indigo/Inter tokens (`primary`, `secondary`, `surface-*`, `brand-*`, Inter, Plus Jakarta Sans) on this surface.",
+      "**Don't** use icon fonts; icons are small inline stroke SVGs (1.75 stroke) such as the arrow.",
+      "**Don't** add invented testimonials, customer logos or usage numbers to fill space."
+    ]
+  }
+}

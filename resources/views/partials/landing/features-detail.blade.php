@@ -1,49 +1,36 @@
-<section class="py-20 px-6 md:px-12 max-w-[1440px] mx-auto">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-        @php
-            $detailFeatures = [
-                ['icon' => 'support_agent', 'title' => 'Research Assistant', 'desc' => 'Ask questions about your matter and get answers grounded in your own uploaded documents - not general knowledge.'],
-                ['icon' => 'checklist', 'title' => 'Task Conversion', 'desc' => 'Turn an AI-flagged deadline into a trackable task in one click, with the source document linked.'],
-                ['icon' => 'timeline', 'title' => 'Activity Timeline', 'desc' => 'A complete audit trail of every upload, status change, and AI action on a matter.'],
-            ];
-        @endphp
-        @foreach ($detailFeatures as $feature)
-            <div class="bg-white rounded-xl border border-[#e2e8f0] p-6 hover-lift">
-                <span class="material-symbols-outlined text-[#6d28d9] text-2xl mb-4 block">{{ $feature['icon'] }}</span>
-                <h3 class="font-headline font-bold text-lg text-[#191c1e] mb-2">{{ $feature['title'] }}</h3>
-                <p class="font-body text-sm text-[#45464d] leading-relaxed">{{ $feature['desc'] }}</p>
-            </div>
-        @endforeach
-    </div>
+@php
+    // The binder's index: what CounselOS produces for every analyzed document.
+    $index = [
+        ['Summary and key parties', 'Who is bound and what the document does, in a paragraph.', null],
+        ['Risks, scored by severity', 'High, medium, and low, each with the reason and the clause it rests on.', 'bg-tab-risk'],
+        ['Obligations by party', 'Who owes what, with a pointer back to the section.', null],
+        ['Deadlines', 'Fixed dates and recurring windows, ready to become tasks.', 'bg-tab-deadline'],
+        ['Tasks', 'Created from a deadline in one click, with the source document linked.', 'bg-tab-task'],
+        ['Grounded research', "Plain-language questions answered only from the matter's own documents.", 'bg-tab-research'],
+        ['Activity timeline', 'Every upload, status change, and AI action on the matter, in order.', null],
+        ['Nothing silently stalls', 'Failed processing jobs surface in the admin panel and retry in one click.', null],
+    ];
+@endphp
 
-    <div class="bg-white rounded-xl border border-[#e2e8f0] p-6 md:p-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
-        <div>
-            <span class="material-symbols-outlined text-[#6d28d9] text-2xl mb-4 block">visibility</span>
-            <h3 class="font-headline font-bold text-lg text-[#191c1e] mb-2">Operational Visibility</h3>
-            <p class="font-body text-sm text-[#45464d] leading-relaxed max-w-md">
-                An internal admin panel gives a bird's-eye view of every matter's workload, with failed processing jobs surfaced and retryable in one click - nothing silently stalls.
+<section id="findings" class="bg-white border-y border-rule">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-28 grid lg:grid-cols-12 gap-x-12 gap-y-12">
+        <div class="lg:col-span-4 lg:sticky lg:top-28 self-start">
+            <h2 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.05] text-balance">
+                What's in every binder.
+            </h2>
+            <p class="mt-6 text-lg text-muted leading-relaxed max-w-[38ch]">
+                Insight is only useful when it becomes work, so every finding stays tied to its clause and its matter.
             </p>
         </div>
 
-        {{-- Honest callout in place of a fabricated usage statistic -
-             this is a portfolio project with a demo dataset, not a
-             product with real customer usage data to report. --}}
-        <div class="bg-[#f5f3ff] rounded-lg px-6 py-5 border border-[#ddd6fe] min-w-[260px]">
-            <p class="font-body text-[10px] font-bold text-[#6d28d9] uppercase tracking-wider mb-2">What's actually verifiable</p>
-            <ul class="space-y-1.5 font-body text-sm text-[#45464d]">
-                <li class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[#6d28d9] text-base">check</span>
-                    Full source on GitHub
+        <ul class="lg:col-span-7 lg:col-start-6 border-t border-ink">
+            @foreach ($index as [$title, $text, $tab])
+                <li class="relative grid sm:grid-cols-[minmax(0,16rem)_1fr] gap-x-6 gap-y-1 py-6 border-b border-rule">
+                    @if ($tab)<span class="absolute -top-px left-0 w-10 h-1.5 {{ $tab }}" aria-hidden="true"></span>@endif
+                    <h3 class="text-lg font-semibold tracking-[-0.01em]">{{ $title }}</h3>
+                    <p class="text-muted leading-relaxed">{{ $text }}</p>
                 </li>
-                <li class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[#6d28d9] text-base">check</span>
-                    Tested in CI on every push
-                </li>
-                <li class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[#6d28d9] text-base">check</span>
-                    Live demo, no gatekeeping
-                </li>
-            </ul>
-        </div>
+            @endforeach
+        </ul>
     </div>
 </section>

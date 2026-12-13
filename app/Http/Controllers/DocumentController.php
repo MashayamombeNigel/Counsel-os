@@ -7,6 +7,7 @@ use App\Models\Matter;
 use App\Http\Requests\UploadDocumentRequest;
 use App\Jobs\ExtractDocumentTextJob;
 use App\Jobs\AnalyzeDocumentJob;
+use App\Services\DocumentReader;
 use App\Services\DocumentService;
 use App\Services\TimelineService;
 use Illuminate\Http\RedirectResponse;
@@ -17,6 +18,7 @@ class DocumentController extends Controller
     public function __construct(
         protected DocumentService $documents,
         protected TimelineService $timeline,
+        protected DocumentReader $reader,
     ) {}
 
     public function store(UploadDocumentRequest $request, Matter $matter): RedirectResponse
@@ -41,11 +43,18 @@ class DocumentController extends Controller
 
     public function show(Document $document): View
     {
-        $document->load('matter', 'documentInsight');
+        $document->load('matter.client', 'documentInsight');
+        $insight = $document->documentInsight;
 
         return view('documents.show', [
             'document' => $document,
-            'insight' => $document->documentInsight,
+            'insight' => $insight,
+            'reader' => $this->reader->read($document, $insight),
+            // Deadlines already turned into tasks, keyed by title, so the margin can show them as done.
+            'tasksFromDocument' => $document->matter->tasks()
+                ->where('source_document_id', $document->id)
+                ->get(['id', 'title', 'due_date', 'status'])
+                ->keyBy(fn ($t) => mb_strtolower($t->title)),
         ]);
     }
 

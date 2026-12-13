@@ -25,6 +25,9 @@ export default {
                 headline: ['Plus Jakarta Sans', 'sans-serif'],
                 display: ['Plus Jakarta Sans', 'sans-serif'],
                 serif: ['Instrument Serif', 'Georgia', 'Times New Roman', 'serif'],
+                // Landing page ("matter binder"): one interface family + the lease's document face.
+                franklin: ['"Libre Franklin"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                lease: ['"Source Serif 4"', 'Georgia', 'serif'],
                 body: ['Inter', 'sans-serif'],
             },
             colors: {
@@ -76,6 +79,16 @@ export default {
                 "on-background": "#191c1e",
                 "primary-fixed": "#d8e3fb",
                 
+                // Landing page binder world
+                ox: { DEFAULT: '#6e2620', deep: '#561c17', soft: '#f3e7e4' },
+                paper: '#fbfaf6',
+                desk: '#ebe7e0',
+                ink: '#16140f',
+                muted: '#5c574e',
+                rule: '#e2ddd3',
+                redline: '#c8102e',
+                tab: { risk: '#e8a317', deadline: '#2b5fb8', task: '#277a4d', research: '#e07a45' },
+
                 brand: {
                     50: '#f5f3ff',
                     100: '#ede9fe',
